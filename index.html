@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cannabis Grow Room — A Systems Guide</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --bg-warm: #fbf9f4;
+    --surface: #ffffff;
+    --surface-soft: #f3efe6;
+    --ink: #1a1f1c;
+    --ink-soft: #3d4641;
+    --ink-muted: #6b7570;
+    --leaf: #2d5a3d;
+    --leaf-deep: #1f3f2b;
+    --leaf-bright: #4a8a5c;
+    --leaf-mist: #e6efe8;
+    --leaf-fog: #f0f5f1;
+    --amber: #b8762c;
+    --amber-soft: #f5ead5;
+    --rust: #9c4a3a;
+    --rust-soft: #f5e3df;
+    --gold: #c9a14a;
+    --line: #e5e2d8;
+    --line-soft: #efece4;
+    --shadow: 0 1px 2px rgba(31,63,43,.04), 0 4px 12px rgba(31,63,43,.06);
+    --shadow-lg: 0 4px 24px rgba(31,63,43,.08), 0 12px 48px rgba(31,63,43,.06);
+    --radius: 6px;
+    --radius-lg: 12px;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background:
+      radial-gradient(ellipse at top right, rgba(74,138,92,.12), transparent 60%),
+      radial-gradient(ellipse at bottom left, rgba(45,90,61,.08), transparent 50%),
+      linear-gradient(180deg, var(--leaf-deep) 0%, #244a32 100%);
+    color: #f7f5f0;
+    padding: 5rem 2rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.03) 1px, transparent 1px),
+      radial-gradient(circle at 70% 60%, rgba(255,255,255,.02) 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: .8rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: .9;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    line-height: 1.05;
+    font-weight: 500;
+    margin: 0 0 1.5rem;
+    letter-spacing: -.015em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #c4dcc8;
+  }
+  .hero-lede {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.55;
+    color: rgba(247,245,240,.85);
+    max-width: 720px;
+    margin: 0;
+    font-weight: 400;
+  }
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,.55);
+  }
+  .hero-meta span::before {
+    content: '◆';
+    color: var(--gold);
+    margin-right: .6rem;
+    opacity: .7;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 4rem;
+  }
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; gap: 0; padding: 0 1.25rem; }
+    .toc { position: static !important; margin: 2rem 0; }
+  }
+
+  /* ---------- TOC ---------- */
+  .toc {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    padding: 2rem 0;
+    border-right: 1px solid var(--line);
+    padding-right: 1.5rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+    margin: .35rem 0;
+  }
+  .toc a {
+    display: block;
+    padding: .35rem 0 .35rem 1.75rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: .87rem;
+    line-height: 1.35;
+    border-left: 2px solid transparent;
+    transition: all .15s ease;
+    position: relative;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: .35rem;
+    font-family: var(--mono);
+    font-size: .7rem;
+    color: var(--leaf-bright);
+    opacity: .6;
+  }
+  .toc a:hover {
+    color: var(--leaf);
+    border-left-color: var(--leaf-bright);
+    background: var(--leaf-fog);
+  }
+
+  /* ---------- MAIN ---------- */
+  main {
+    padding: 3rem 0 6rem;
+    min-width: 0;
+  }
+  section {
+    margin-bottom: 4.5rem;
+    scroll-margin-top: 2rem;
+  }
+  section:last-child { margin-bottom: 0; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 1.5rem;
+    color: var(--leaf-deep);
+    letter-spacing: -.01em;
+    position: relative;
+    padding-bottom: .8rem;
+  }
+  h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--leaf-bright), transparent);
+    border-radius: 2px;
+  }
+  h2 .h2-num {
+    font-family: var(--mono);
+    font-size: .65em;
+    color: var(--gold);
+    margin-right: .8rem;
+    font-weight: 500;
+    vertical-align: .15em;
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--leaf-deep);
+    margin: 2.5rem 0 1rem;
+    letter-spacing: -.005em;
+  }
+  h4 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 1.5rem 0 .6rem;
+    letter-spacing: -.005em;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: .85rem;
+    color: var(--leaf);
+  }
+
+  p {
+    margin: 0 0 1.1rem;
+    color: var(--ink-soft);
+  }
+
+  strong { color: var(--ink); font-weight: 600; }
+  em { color: var(--leaf-deep); }
+
+  ul, ol {
+    margin: 0 0 1.2rem;
+    padding-left: 1.5rem;
+    color: var(--ink-soft);
+  }
+  li { margin: .3rem 0; }
+  ul li::marker { color: var(--leaf-bright); }
+  ol li::marker { color: var(--leaf); font-weight: 600; }
+
+  a { color: var(--leaf); text-decoration: underline; text-decoration-color: rgba(45,90,61,.3); text-underline-offset: 2px; }
+  a:hover { text-decoration-color: var(--leaf); }
+
+  /* ---------- BLOCKQUOTE / CALLOUT ---------- */
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--leaf-mist);
+    border-left: 4px solid var(--leaf-bright);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--leaf-deep);
+    font-style: italic;
+  }
+  blockquote strong { color: var(--leaf-deep); font-weight: 600; }
+  blockquote p { margin: 0; color: inherit; }
+  blockquote p + p { margin-top: .8rem; }
+
+  /* ---------- TABLES ---------- */
+  .table-wrap {
+    margin: 1.5rem 0 2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .87rem;
+    line-height: 1.45;
+  }
+  thead {
+    background: linear-gradient(180deg, var(--leaf-deep), #244a32);
+    color: #fbf9f4;
+  }
+  th {
+    padding: .85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    border-right: 1px solid rgba(255,255,255,.08);
+    vertical-align: bottom;
+  }
+  th:last-child { border-right: 0; }
+  td {
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  td:last-child { border-right: 0; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: var(--bg-warm); }
+  tbody tr:hover { background: var(--leaf-fog); }
+  td strong { color: var(--ink); }
+
+  /* Direction symbols */
+  .up { color: #2d7a4a; font-weight: 700; }
+  .down { color: #b8552c; font-weight: 700; }
+  .neutral { color: var(--ink-muted); font-weight: 600; }
+  .warn { color: var(--rust); font-weight: 700; }
+
+  /* Compact table for matrices */
+  table.matrix {
+    font-size: .82rem;
+  }
+  table.matrix th { padding: .7rem .65rem; font-size: .72rem; }
+  table.matrix td { padding: .6rem .65rem; font-size: .82rem; }
+  table.matrix th:first-child,
+  table.matrix td:first-child {
+    background: var(--surface-soft);
+    font-weight: 600;
+    color: var(--ink);
+    position: sticky;
+    left: 0;
+    border-right: 2px solid var(--line);
+  }
+  table.matrix tbody tr:nth-child(even) td:first-child { background: #ebe6d9; }
+  table.matrix tbody tr:hover td:first-child { background: var(--leaf-mist); }
+
+  /* ---------- KEY/LEGEND ---------- */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface-soft);
+    border-radius: var(--radius);
+    margin: 1rem 0 1.5rem;
+    font-size: .85rem;
+    border: 1px solid var(--line);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--ink-soft);
+  }
+  .legend-symbol {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    width: 1.5rem;
+    text-align: center;
+  }
+
+  /* ---------- BOXES ---------- */
+  .box {
+    margin: 1.5rem 0;
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .box.warn {
+    background: var(--amber-soft);
+    border-color: #e8c98e;
+  }
+  .box.danger {
+    background: var(--rust-soft);
+    border-color: #d9a89e;
+  }
+  .box-title {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin: 0 0 .6rem;
+    font-weight: 700;
+  }
+  .box.warn .box-title { color: var(--amber); }
+  .box.danger .box-title { color: var(--rust); }
+
+  /* ---------- BALANCES GRID ---------- */
+  .balances {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .balance-card {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .balance-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .balance-num {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .balance-card h4 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--leaf-deep);
+    margin: .3rem 0 .8rem;
+    text-transform: none;
+    letter-spacing: -.01em;
+    font-weight: 600;
+  }
+  .balance-card p {
+    font-size: .9rem;
+    margin: .4rem 0;
+  }
+  .balance-card .label {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    font-weight: 600;
+  }
+
+  /* ---------- FAILURE MODES ---------- */
+  .failure {
+    margin: 1.5rem 0;
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border-left: 4px solid var(--rust);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    box-shadow: var(--shadow);
+  }
+  .failure h4 {
+    color: var(--rust);
+    text-transform: none;
+    letter-spacing: -.005em;
+    font-size: 1.1rem;
+    margin: 0 0 .8rem;
+    font-family: var(--serif);
+    font-weight: 600;
+  }
+  .failure-num {
+    font-family: var(--mono);
+    font-size: .7rem;
+    color: var(--rust);
+    letter-spacing: .15em;
+    font-weight: 700;
+    margin-right: .5rem;
+  }
+
+  /* ---------- MENTAL MODEL CHAIN ---------- */
+  .chain {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--leaf-deep), #2d5a3d);
+    color: #f7f5f0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .chain-label {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .8rem;
+  }
+  .chain-text {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 400;
+  }
+  .chain-text strong { color: #c4dcc8; font-weight: 600; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--leaf-deep);
+    color: rgba(247,245,240,.7);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+    font-size: .9rem;
+  }
+  footer a { color: var(--gold); }
+  .citations {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    font-size: .82rem;
+    line-height: 1.55;
+  }
+  .citations h4 {
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .citations ol {
+    color: rgba(247,245,240,.75);
+  }
+  .citations a { word-break: break-all; }
+
+  /* ---------- PRINT ---------- */
+  @media print {
+    body { background: white; }
+    .hero { background: white; color: black; padding: 1rem 0; }
+    .hero h1 { color: var(--leaf-deep); }
+    .hero h1 em { color: var(--leaf); }
+    .hero-lede, .hero-meta { color: var(--ink-soft); }
+    .toc { display: none; }
+    .container { display: block; padding: 0 1rem; }
+    main { padding: 1rem 0; }
+    section { page-break-inside: avoid; margin-bottom: 2rem; }
+    .table-wrap, .balance-card, .box, .failure { box-shadow: none; }
+    thead { background: #f0f0f0 !important; color: black !important; }
+    th { color: black !important; }
+    .chain { background: #f0f0f0; color: black; }
+    .chain-label, .chain-text strong { color: var(--leaf-deep); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A Practitioner's Field Guide</div>
+    <h1>The Cannabis Grow Room<br><em>as a coupled system</em></h1>
+    <p class="hero-lede">
+      Energy, moisture, carbon, salt, and biology — all on the same set of dials.
+      A reference for understanding what every lever actually disturbs, why the room fights back, and how to read the failure modes before they cost a crop.
+    </p>
+    <div class="hero-meta">
+      <span>Medicinal Cultivation</span>
+      <span>Controlled Environment</span>
+      <span>Systems Thinking</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ========== TOC ========== -->
+  <nav class="toc">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#core">Core Answer</a></li>
+      <li><a href="#correction">Physiological Correction</a></li>
+      <li><a href="#known">Known / Assumed / Unknown</a></li>
+      <li><a href="#balances">The Four Balances</a></li>
+      <li><a href="#levers">Lever Inventory</a></li>
+      <li><a href="#interaction">Interaction Matrix</a></li>
+      <li><a href="#parameter">Parameter-to-Parameter</a></li>
+      <li><a href="#worked">Worked Example: More Light</a></li>
+      <li><a href="#equipment">Equipment Effects</a></li>
+      <li><a href="#rootzone">Root-Zone Matrix</a></li>
+      <li><a href="#failures">Failure Modes</a></li>
+      <li><a href="#hierarchy">Control Hierarchy</a></li>
+      <li><a href="#troubleshoot">Troubleshooting</a></li>
+      <li><a href="#model">The Mental Model</a></li>
+    </ol>
+  </nav>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- ========== CORE ========== -->
+    <section id="core">
+      <h2><span class="h2-num">01</span>Core Answer</h2>
+      <p>A medicinal cannabis grow room is a coupled <strong>energy / moisture / carbon / salt / biology system</strong>. The main levers are:</p>
+
+      <ol>
+        <li><strong>Light</strong> — PPFD, DLI, spectrum, photoperiod, fixture height, uniformity.</li>
+        <li><strong>Temperature control</strong> — cooling, heating, deadband, day/night setpoints, HVAC fan mode.</li>
+        <li><strong>Humidity / dehumidification</strong> — RH setpoint, VPD target, dehumidifier capacity, reheat, humidification.</li>
+        <li><strong>Air movement</strong> — circulation fans, under-canopy airflow, canopy penetration, stratification control.</li>
+        <li><strong>Air exchange / pressure</strong> — exhaust, intake, dampers, room pressure, leakage, filtration.</li>
+        <li><strong>CO₂</strong> — ppm setpoint, dosing rate, timing, distribution, room tightness.</li>
+        <li><strong>Root-zone water</strong> — irrigation frequency, shot size, dryback target, runoff, substrate volume.</li>
+        <li><strong>Root-zone chemistry</strong> — feed EC, pH, nutrient ratio, runoff EC/pH, substrate EC, root temperature, oxygen.</li>
+        <li><strong>Canopy architecture</strong> — plant density, pruning, defoliation, trellis, veg time, canopy height.</li>
+        <li><strong>Filtration / odour / biosecurity</strong> — carbon filters, HEPA/prefilters, sanitation, IPM, condensate handling.</li>
+        <li><strong>Controls / sensors</strong> — sensor placement, calibration, hysteresis, alarms, interlocks, logging.</li>
+      </ol>
+
+      <p>The useful way to think about it is not <em>"what does this lever do?"</em> but:</p>
+
+      <blockquote>
+        <p>When I move this lever, which balance am I disturbing: <strong>heat, moisture, CO₂, substrate EC, plant water status, or pathogen risk?</strong></p>
+      </blockquote>
+    </section>
+
+    <!-- ========== CORRECTION ========== -->
+    <section id="correction">
+      <h2><span class="h2-num">02</span>Important Physiological Correction</h2>
+      <div class="box warn">
+        <p class="box-title">Common Misconception</p>
+        <p>Increasing CO₂ does <strong>not generally mean stomata open more</strong>. In cannabis, elevated CO₂ can increase photosynthesis and water-use efficiency while <em>reducing</em> transpiration and stomatal conductance, assuming light, temperature, water, nutrients, and sink capacity are not limiting.</p>
+        <p>One cannabis study found elevated CO₂ at 750 µmol mol⁻¹ increased photosynthesis and water-use efficiency while suppressing transpiration and stomatal conductance relative to ambient CO₂.<sup>[1]</sup></p>
+      </div>
+      <p>Light is different: increasing PPFD generally increases photosynthetic demand, CO₂ consumption, leaf temperature, transpiration, irrigation demand, and HVAC load until another factor becomes limiting. Cannabis studies have shown strong yield responses to higher PPFD, but the response is cultivar-, environment-, and stage-dependent.<sup>[2]</sup></p>
+    </section>
+
+    <!-- ========== KNOWN ========== -->
+    <section id="known">
+      <h2><span class="h2-num">03</span>Known / Assumed / Unknown</h2>
+
+      <h3>Knowns</h3>
+      <ul>
+        <li><strong>VPD is the main water-movement driver</strong> between leaf and air; governed by leaf temperature, air temperature, and humidity.<sup>[3]</sup></li>
+        <li><strong>Higher PPFD increases energy load</strong> and usually increases transpiration, CO₂ demand, and nutrient demand.</li>
+        <li><strong>Cooling, dehumidification, exhaust, and CO₂ are tightly coupled</strong>. Exhaust removes humidity and heat but also removes conditioned air and CO₂.</li>
+        <li><strong>Dryback concentrates salts</strong> in the substrate. More dryback generally means higher substrate EC unless offset by irrigation volume/runoff/feed EC.</li>
+        <li><strong>Humidity control is disease control</strong>. High RH, low VPD, poor airflow, and condensation increase Botrytis / powdery mildew risk.</li>
+      </ul>
+
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Indoor medicinal cannabis flower room.</li>
+        <li>Controlled environment with HVAC, dehumidification, CO₂ enrichment, circulation fans, carbon filtration, and fertigation.</li>
+        <li>Directions below refer to <strong>increasing</strong> the lever during lights-on.</li>
+        <li>Matrix shows typical direction of effect, not fixed setpoints.</li>
+      </ul>
+
+      <h3>Unknowns That Materially Change the Exact Answer</h3>
+      <ul>
+        <li>LED vs HPS heat profile.</li>
+        <li>Sealed vs semi-sealed room.</li>
+        <li>HVAC type: split, packaged unit, chilled water, DOAS, hot-gas reheat, standalone dehumidifiers.</li>
+        <li>Substrate: rockwool, coco, peat, living soil, DWC, aeroponics.</li>
+        <li>Cultivar morphology and stomatal behaviour.</li>
+        <li>Target PPFD / DLI / CO₂ / VPD / EC strategy.</li>
+        <li>Plant density, canopy depth, and room airflow design.</li>
+      </ul>
+    </section>
+
+    <!-- ========== BALANCES ========== -->
+    <section id="balances">
+      <h2><span class="h2-num">04</span>The Room as Four Linked Balances</h2>
+
+      <div class="balances">
+        <div class="balance-card">
+          <div class="balance-num">BALANCE 01</div>
+          <h4>Energy</h4>
+          <p><span class="label">In</span><br>Lights, pumps, fans, dehumidifiers, people, CO₂ burners.</p>
+          <p><span class="label">Out</span><br>AC cooling, exhaust, building losses.</p>
+          <blockquote style="margin-top:1rem;font-size:.95rem;padding:.8rem 1rem">
+            Dehumidifiers remove water but dump heat back into the room. Exhaust removes heat and moisture but wastes CO₂ and conditioned air.
+          </blockquote>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-num">BALANCE 02</div>
+          <h4>Moisture</h4>
+          <p><span class="label">In</span><br>Transpiration, irrigation evaporation, humidifiers, leaks/intake.</p>
+          <p><span class="label">Out</span><br>Dehumidifiers, AC condensate, exhaust.</p>
+          <blockquote style="margin-top:1rem;font-size:.95rem;padding:.8rem 1rem">
+            Most irrigation water that is not runoff eventually becomes room humidity through transpiration.
+          </blockquote>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-num">BALANCE 03</div>
+          <h4>Carbon</h4>
+          <p><span class="label">In</span><br>CO₂ dosing, outside air, minor human contribution.</p>
+          <p><span class="label">Out</span><br>Plant uptake, exhaust, leaks.</p>
+          <blockquote style="margin-top:1rem;font-size:.95rem;padding:.8rem 1rem">
+            CO₂ enrichment only pays if the room is tight enough and light, temperature, nutrition, and water are not limiting.
+          </blockquote>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-num">BALANCE 04</div>
+          <h4>Salt / Root-Zone</h4>
+          <p><span class="label">In</span><br>Fertigation EC, dryback concentration, evaporation.</p>
+          <p><span class="label">Out</span><br>Plant uptake, runoff/leaching, dilution.</p>
+          <blockquote style="margin-top:1rem;font-size:.95rem;padding:.8rem 1rem">
+            Higher transpiration and dryback can make substrate EC climb even if feed EC does not change.
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LEVER INVENTORY ========== -->
+    <section id="levers">
+      <h2><span class="h2-num">05</span>Lever Inventory</h2>
+
+      <h3>Environmental Levers</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>System</th><th>Lever</th><th>Direct Variable</th><th>Main Second-Order Effects</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lighting</td><td>PPFD / dimming</td><td>Canopy photon flux</td><td>Leaf temp, photosynthesis, CO₂ demand, transpiration, dryback, nutrient demand, HVAC load</td></tr>
+          <tr><td>Lighting</td><td>Photoperiod</td><td>DLI, flowering signal</td><td>Total daily carbon gain, heat load duration, irrigation demand</td></tr>
+          <tr><td>Lighting</td><td>Spectrum</td><td>Morphology, leaf temp, photosynthetic efficiency</td><td>Stretch, internode length, canopy density, transpiration, cannabinoid/terpene expression</td></tr>
+          <tr><td>Lighting</td><td>Fixture height / spacing</td><td>Uniformity</td><td>Hot spots, larf, bleaching, uneven dryback</td></tr>
+          <tr><td>HVAC</td><td>Cooling setpoint</td><td>Air temp</td><td>RH/VPD, leaf temp, sensible load, condensation risk</td></tr>
+          <tr><td>HVAC</td><td>Heating setpoint</td><td>Air temp</td><td>VPD, transpiration, night humidity control</td></tr>
+          <tr><td>HVAC</td><td>Auto / cool / heat mode</td><td>Control authority</td><td>Stability or instability depending on deadband and sensor placement</td></tr>
+          <tr><td>HVAC</td><td>Supply fan speed</td><td>Air mixing / coil contact</td><td>Stratification, dehumidification rate, leaf boundary layer</td></tr>
+          <tr><td>HVAC</td><td>Continuous fan vs auto fan</td><td>Mixing duration</td><td>RH uniformity, coil re-evaporation risk, fan heat</td></tr>
+          <tr><td>Dehumidifier</td><td>RH/VPD setpoint</td><td>Moisture removal</td><td>Higher VPD, faster dryback, more heat load</td></tr>
+          <tr><td>Reheat</td><td>Hot-gas/electric reheat</td><td>Dehum without overcooling</td><td>VPD control, energy use</td></tr>
+          <tr><td>Humidifier</td><td>Humidity addition</td><td>RH / VPD</td><td>Slower dryback, lower stress, higher disease/condensation risk</td></tr>
+          <tr><td>Circulation</td><td>Fan speed / placement</td><td>Air velocity</td><td>Boundary layer, leaf temp, transpiration, uniformity, wind stress</td></tr>
+          <tr><td>Exhaust</td><td>Fan speed / runtime</td><td>Air exchange</td><td>Removes heat/humidity/CO₂/odour; affects pressure</td></tr>
+          <tr><td>Intake</td><td>Damper / makeup air</td><td>Replacement air</td><td>Temperature/RH/CO₂ variability, pathogen ingress if unfiltered</td></tr>
+          <tr><td>Carbon filter</td><td>Recirc scrubber speed</td><td>Odour/VOC removal</td><td>Fan heat, static pressure, airflow reduction</td></tr>
+          <tr><td>CO₂</td><td>ppm setpoint</td><td>CO₂ concentration</td><td>Photosynthesis, water-use efficiency, stomatal conductance, safety risk</td></tr>
+          <tr><td>Pressure</td><td>Negative/positive pressure</td><td>Leakage direction</td><td>Odour containment vs ingress risk</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>Root-Zone and Crop Levers</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>System</th><th>Lever</th><th>Direct Variable</th><th>Main Second-Order Effects</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Irrigation</td><td>Shot size</td><td>Water per event</td><td>Substrate saturation, runoff, oxygen, EC dilution</td></tr>
+          <tr><td>Irrigation</td><td>Shot frequency</td><td>Dryback pattern</td><td>Transpiration support, substrate EC, root oxygen</td></tr>
+          <tr><td>Irrigation</td><td>First shot timing</td><td>Overnight dryback reset</td><td>Morning stress, runoff timing, EC stability</td></tr>
+          <tr><td>Irrigation</td><td>Last shot timing</td><td>Night substrate moisture</td><td>Night RH, root oxygen, disease risk</td></tr>
+          <tr><td>Irrigation</td><td>Runoff target</td><td>Salt removal</td><td>Waste volume, EC stability, water use</td></tr>
+          <tr><td>Nutrition</td><td>Feed EC</td><td>Nutrient/salt input</td><td>Osmotic pressure, nutrient uptake, burn risk</td></tr>
+          <tr><td>Nutrition</td><td>pH</td><td>Nutrient availability</td><td>Deficiency/toxicity risk</td></tr>
+          <tr><td>Nutrition</td><td>Nutrient ratios</td><td>Ion balance</td><td>Stretch, flower density, burn, antagonisms</td></tr>
+          <tr><td>Root zone</td><td>Substrate volume</td><td>Water buffer</td><td>Dryback speed, steering ability, irrigation frequency</td></tr>
+          <tr><td>Root zone</td><td>Root temp</td><td>Root metabolism</td><td>Oxygen demand, uptake rate, pathogen risk</td></tr>
+          <tr><td>Root zone</td><td>Dissolved oxygen / aeration</td><td>Root oxygen</td><td>Root health, uptake, hypoxia risk</td></tr>
+          <tr><td>Crop</td><td>Plant density</td><td>Canopy closure</td><td>Humidity load, airflow resistance, disease risk</td></tr>
+          <tr><td>Crop</td><td>Defoliation</td><td>Leaf area / airflow</td><td>Transpiration, light penetration, shock risk</td></tr>
+          <tr><td>Crop</td><td>Pruning / topping</td><td>Architecture</td><td>Uniformity, sink demand, labour</td></tr>
+          <tr><td>Crop</td><td>Trellis / spacing</td><td>Canopy shape</td><td>Airflow, light interception, flower uniformity</td></tr>
+          <tr><td>Crop</td><td>Harvest timing</td><td>Maturity</td><td>Yield, potency, terpene profile, compliance testing window</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+    </section>
+
+    <!-- ========== INTERACTION MATRIX ========== -->
+    <section id="interaction">
+      <h2><span class="h2-num">06</span>Main Lever Interaction Matrix</h2>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-symbol up">↑</span>Tends to increase</span>
+        <span class="legend-item"><span class="legend-symbol down">↓</span>Tends to decrease</span>
+        <span class="legend-item"><span class="legend-symbol neutral">±</span>Depends on design / control</span>
+        <span class="legend-item"><span class="legend-symbol neutral">0</span>Little direct effect</span>
+        <span class="legend-item"><span class="legend-symbol warn">⚠</span>Risk increases</span>
+      </div>
+
+      <div class="table-wrap"><div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Lever Increased</th>
+            <th>Air Temp / Heat</th>
+            <th>Leaf Temp</th>
+            <th>RH</th>
+            <th>VPD</th>
+            <th>Transpiration / Dryback</th>
+            <th>CO₂ ppm / Demand</th>
+            <th>Photosynthesis</th>
+            <th>Substrate EC</th>
+            <th>Disease Risk</th>
+            <th>Energy Load</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PPFD / light intensity</td><td><span class="up">↑</span></td><td><span class="up">↑</span></td><td><span class="up">↑</span> via transpiration</td><td><span class="neutral">±</span></td><td><span class="up">↑</span></td><td>ppm <span class="down">↓</span> / demand <span class="up">↑</span></td><td><span class="up">↑</span> until limiting</td><td><span class="up">↑</span> via dryback</td><td><span class="neutral">±</span>; dense/wet <span class="warn">⚠</span></td><td><span class="up">↑↑</span></td><td>Biggest upstream lever. Needs matching CO₂, cooling, dehum, irrigation, EC.</td></tr>
+          <tr><td>Photoperiod / DLI</td><td><span class="up">↑</span> daily</td><td><span class="up">↑</span> over time</td><td><span class="up">↑</span> daily</td><td><span class="neutral">±</span></td><td><span class="up">↑</span> daily</td><td>Demand <span class="up">↑</span></td><td><span class="up">↑</span> until stage limit</td><td><span class="up">↑</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span></td><td>Changes daily totals more than instantaneous conditions.</td></tr>
+          <tr><td>More blue light fraction</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td>Affects morphology: shorter, denser growth; cultivar-specific.</td></tr>
+          <tr><td>More far-red / lower R:FR</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span> if canopy expands</td><td>Demand <span class="up">↑</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span> if demand rises</td><td><span class="warn">⚠</span> denser canopy</td><td><span class="neutral">±</span></td><td>Can increase stretch/shade-avoidance traits.</td></tr>
+          <tr><td>UV supplementation</td><td><span class="up">↑</span> small</td><td><span class="up">↑</span> local</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="warn">⚠</span> tissue stress</td><td><span class="up">↑</span></td><td>Evidence inconsistent; risk of damage and worker exposure.</td></tr>
+          <tr><td>Cooling setpoint lower</td><td><span class="down">↓</span></td><td><span class="down">↓</span></td><td>RH <span class="up">↑</span> if moisture unchanged</td><td><span class="down">↓</span> if RH rises</td><td><span class="down">↓</span> if VPD falls</td><td>Demand <span class="down">↓</span></td><td><span class="neutral">±</span></td><td><span class="down">↓</span> dryback</td><td><span class="warn">⚠</span> condensation</td><td><span class="up">↑</span></td><td>Cooling can accidentally create high RH / low VPD.</td></tr>
+          <tr><td>Heating setpoint higher</td><td><span class="up">↑</span></td><td><span class="up">↑</span></td><td>RH <span class="down">↓</span> if moisture unchanged</td><td><span class="up">↑</span></td><td><span class="up">↑</span> until stress</td><td>Demand <span class="up">↑</span></td><td><span class="up">↑</span> until supra-optimal</td><td><span class="up">↑</span></td><td><span class="down">↓</span> condensation</td><td><span class="up">↑</span></td><td>Useful at night to increase VPD if dehum overcools.</td></tr>
+          <tr><td>HVAC fan speed higher</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> if mixing improves</td><td>More uniform</td><td>More uniform</td><td><span class="up">↑</span> if boundary reduced</td><td>Better CO₂ distribution</td><td><span class="up">↑</span> via uniformity</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> microclimates</td><td><span class="up">↑</span></td><td>Can improve uniformity more than changing setpoint.</td></tr>
+          <tr><td>HVAC fan continuous</td><td><span class="up">↑</span> fan heat</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span> may re-evaporate</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td>Better mixing</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="down">↓</span> stratification</td><td><span class="up">↑</span></td><td>Some systems reintroduce moisture off-cycle.</td></tr>
+          <tr><td>Dehumidifier output higher</td><td><span class="up">↑</span> heat added</td><td><span class="neutral">±</span>/<span class="up">↑</span></td><td><span class="down">↓</span></td><td><span class="up">↑</span></td><td><span class="up">↑</span></td><td>CO₂ unchanged if recirc</td><td><span class="neutral">±</span></td><td><span class="up">↑</span> via dryback</td><td><span class="down">↓</span> if no over-drying</td><td><span class="up">↑↑</span></td><td>Dehum converts latent load to sensible heat.</td></tr>
+          <tr><td>Humidifier output higher</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span></td><td><span class="down">↓</span></td><td><span class="down">↓</span></td><td>0</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> dryback</td><td><span class="warn">⚠↑</span></td><td><span class="up">↑</span></td><td>Useful in veg; dangerous in dense flower if condensation.</td></tr>
+          <tr><td>Reheat higher</td><td><span class="up">↑</span></td><td><span class="up">↑</span></td><td>RH <span class="down">↓</span></td><td><span class="up">↑</span></td><td><span class="up">↑</span></td><td>0</td><td><span class="neutral">±</span></td><td><span class="up">↑</span></td><td><span class="down">↓</span> condensation</td><td><span class="up">↑↑</span></td><td>Allows moisture removal without overcooling.</td></tr>
+          <tr><td>Circulation fan speed higher</td><td><span class="up">↑</span> motor heat</td><td><span class="down">↓</span> usually</td><td>More uniform</td><td><span class="up">↑</span> at leaf surface</td><td><span class="up">↑</span></td><td>Better CO₂ delivery</td><td><span class="up">↑</span> if not wind stress</td><td><span class="up">↑</span> via dryback</td><td><span class="down">↓</span> microclimate</td><td><span class="up">↑</span></td><td>Excess airflow causes wind stress and edge burn.</td></tr>
+          <tr><td>Under-canopy airflow higher</td><td><span class="up">↑</span> small</td><td><span class="down">↓</span> lower canopy</td><td><span class="down">↓</span> pockets</td><td><span class="up">↑</span> lower canopy</td><td><span class="up">↑</span> lower drying</td><td>Better distribution</td><td><span class="up">↑</span> lower-canopy</td><td><span class="up">↑</span> localized</td><td><span class="down">↓</span> Botrytis</td><td><span class="up">↑</span></td><td>Removes humid stagnant air under dense canopy.</td></tr>
+          <tr><td>Exhaust rate higher</td><td>Depends outside</td><td><span class="neutral">±</span></td><td>Depends outside</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td>CO₂ <span class="down">↓</span></td><td><span class="down">↓</span> if CO₂-limited</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> humidity; <span class="warn">⚠</span> ingress</td><td><span class="up">↑</span></td><td>In enriched rooms, exhaust fights CO₂ dosing.</td></tr>
+          <tr><td>Intake air higher</td><td>Depends outside</td><td>Depends outside</td><td>Depends outside</td><td>Depends outside</td><td>Depends outside</td><td>CO₂ → outside level</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="warn">⚠</span> pest ingress</td><td><span class="up">↑</span></td><td>Intake needs filtration and pressure strategy.</td></tr>
+          <tr><td>Negative pressure stronger</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td>CO₂ loss <span class="up">↑</span></td><td><span class="neutral">±</span>/<span class="down">↓</span></td><td><span class="neutral">±</span></td><td><span class="down">↓</span> odour escape; <span class="warn">⚠</span> ingress</td><td><span class="up">↑</span></td><td>Good for odour, bad for CO₂ efficiency.</td></tr>
+          <tr><td>Carbon scrubber recirc higher</td><td><span class="up">↑</span> fan heat</td><td><span class="neutral">±</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><span class="down">↓</span> odour/VOCs</td><td><span class="up">↑</span></td><td>Recirc carbon does not remove CO₂ or humidity meaningfully.</td></tr>
+          <tr><td>Carbon-filtered exhaust higher</td><td>Depends outside</td><td><span class="neutral">±</span></td><td>Depends outside</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td>CO₂ <span class="down">↓</span></td><td><span class="neutral">±</span>/<span class="down">↓</span></td><td><span class="neutral">±</span></td><td>Odour containment <span class="up">↑</span></td><td><span class="up">↑</span></td><td>Removes conditioned/enriched air.</td></tr>
+          <tr><td>CO₂ setpoint higher</td><td>0 directly</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td>Often <span class="down">↓</span> per carbon gained</td><td>ppm <span class="up">↑</span>, uptake <span class="up">↑</span></td><td><span class="up">↑</span> if not limiting</td><td><span class="down">↓</span> or <span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span> gas cost</td><td>Higher CO₂ usually requires higher PPFD.</td></tr>
+          <tr><td>Irrigation shot size higher</td><td><span class="up">↑</span> latent later</td><td><span class="down">↓</span> root-zone EC</td><td>RH <span class="up">↑</span> later</td><td><span class="down">↓</span> if RH rises</td><td><span class="down">↓</span> immediate dryback</td><td>Demand <span class="up">↑</span> if water-limited</td><td><span class="up">↑</span> if water-limited</td><td><span class="down">↓</span> if runoff</td><td><span class="warn">⚠</span> if over-wet</td><td><span class="up">↑</span> water</td><td>Excess shot reduces oxygen and steering control.</td></tr>
+          <tr><td>Irrigation frequency higher</td><td><span class="up">↑</span> latent later</td><td><span class="neutral">±</span></td><td><span class="up">↑</span></td><td><span class="down">↓</span></td><td><span class="down">↓</span> dryback amplitude</td><td>Demand <span class="up">↑</span></td><td><span class="up">↑</span> until over-wet</td><td><span class="down">↓</span> or stable</td><td><span class="warn">⚠</span> wet root</td><td><span class="up">↑</span></td><td>Stabilises EC but can make substrate too wet.</td></tr>
+          <tr><td>Longer dryback target</td><td><span class="down">↓</span> latent temp</td><td><span class="up">↑</span> if water-limited</td><td><span class="down">↓</span> room moisture</td><td><span class="up">↑</span></td><td><span class="up">↑</span></td><td>CO₂ uptake <span class="down">↓</span> if stress</td><td><span class="down">↓</span> if excessive</td><td><span class="up">↑</span></td><td><span class="down">↓</span> fungal; <span class="warn">⚠</span> stress</td><td><span class="down">↓</span>/<span class="neutral">±</span></td><td>Steering lever. Excess causes osmotic stress.</td></tr>
+          <tr><td>Feed EC higher</td><td>0</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="down">↓</span> water uptake if excessive</td><td>Demand <span class="down">↓</span> if stress</td><td><span class="neutral">±</span>/<span class="down">↓</span> if too high</td><td><span class="up">↑</span></td><td><span class="neutral">±</span></td><td>0</td><td>Higher EC raises osmotic pressure.</td></tr>
+          <tr><td>Runoff fraction higher</td><td><span class="up">↑</span> waste handling</td><td><span class="neutral">±</span></td><td><span class="up">↑</span> if exposed</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> salt accumulation</td><td>0</td><td><span class="up">↑</span> if salt relieved</td><td><span class="down">↓</span></td><td><span class="warn">⚠</span> standing water</td><td><span class="up">↑</span></td><td>Good salt control; poor drainage = hygiene risk.</td></tr>
+          <tr><td>Root-zone temp higher</td><td>0 room</td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span> uptake until stress</td><td>Demand <span class="up">↑</span></td><td><span class="up">↑</span> until supra-optimal</td><td><span class="neutral">±</span></td><td><span class="warn">⚠</span> root pathogens</td><td><span class="up">↑</span>/<span class="neutral">±</span></td><td>Warm solution holds less oxygen.</td></tr>
+          <tr><td>Defoliation increased</td><td><span class="down">↓</span> latent</td><td>Exposed leaves warm</td><td><span class="down">↓</span></td><td><span class="up">↑</span> locally</td><td><span class="down">↓</span> total, <span class="up">↑</span> local</td><td>Demand <span class="down">↓</span> short term</td><td><span class="down">↓</span> short, <span class="up">↑</span> later</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> stagnant; <span class="warn">⚠</span> wound</td><td><span class="down">↓</span>/<span class="neutral">±</span></td><td>Over-defoliation removes photosynthetic engine.</td></tr>
+          <tr><td>Plant density higher</td><td><span class="up">↑</span> biological</td><td><span class="up">↑</span> in dense</td><td><span class="up">↑</span></td><td><span class="down">↓</span> inside canopy</td><td><span class="up">↑</span> total</td><td>Demand <span class="up">↑</span></td><td><span class="up">↑</span> until crowding</td><td><span class="up">↑</span></td><td><span class="warn">⚠↑↑</span></td><td><span class="up">↑</span></td><td>Disease risk rises nonlinearly with density.</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+    </section>
+
+    <!-- ========== PARAMETER MATRIX ========== -->
+    <section id="parameter">
+      <h2><span class="h2-num">07</span>Parameter-to-Parameter Matrix</h2>
+      <p>This is the more useful diagnostic matrix: <strong>when one measured parameter rises, what else tends to happen?</strong></p>
+
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th style="width:25%">Parameter Increases</th><th>Likely Effects on Other Parameters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>PPFD</strong></td><td><span class="up">↑</span> leaf temp · <span class="up">↑</span> photosynthesis · <span class="up">↑</span> CO₂ uptake · <span class="up">↑</span> transpiration · <span class="up">↑</span> dryback · <span class="up">↑</span> nutrient demand · <span class="up">↑</span> HVAC sensible load · <span class="up">↑</span> dehumidification load</td></tr>
+          <tr><td><strong>DLI</strong></td><td><span class="up">↑</span> total daily biomass potential · <span class="up">↑</span> daily water use · <span class="up">↑</span> daily CO₂ use · <span class="up">↑</span> substrate EC accumulation risk</td></tr>
+          <tr><td><strong>Air temperature</strong></td><td><span class="up">↑</span> leaf temp · <span class="down">↓</span> RH if absolute moisture unchanged · <span class="up">↑</span> VPD · <span class="up">↑</span> respiration · <span class="up">↑</span> transpiration until stomata restrict · <span class="warn">⚠</span> pathogen risk if warm and humid</td></tr>
+          <tr><td><strong>Leaf temperature</strong></td><td><span class="up">↑</span> leaf-to-air vapour pressure · <span class="up">↑</span> VPD at the leaf · <span class="up">↑</span> transpiration until stress · <span class="warn">⚠</span> heat stress / foxtailing / reduced quality if excessive</td></tr>
+          <tr><td><strong>RH</strong></td><td><span class="down">↓</span> VPD · <span class="down">↓</span> transpiration · <span class="down">↓</span> dryback · <span class="warn">⚠</span> condensation risk · <span class="warn">⚠</span> Botrytis / PM risk · <span class="up">↑</span> difficulty removing latent load</td></tr>
+          <tr><td><strong>Dew point</strong></td><td><span class="up">↑</span> absolute moisture load · <span class="warn">⚠</span> condensation risk on cold surfaces · <span class="up">↑</span> dehumidification demand</td></tr>
+          <tr><td><strong>VPD</strong></td><td><span class="up">↑</span> transpiration and dryback up to a point; if too high, stomata restrict, CO₂ uptake falls, edge burn / water stress risk rises</td></tr>
+          <tr><td><strong>CO₂ ppm</strong></td><td><span class="up">↑</span> photosynthesis if other factors align · <span class="up">↑</span> water-use efficiency · usually <span class="down">↓</span> stomatal conductance/transpiration per unit carbon fixed · <span class="up">↑</span> need for sufficient PPFD</td></tr>
+          <tr><td><strong>Air velocity</strong></td><td><span class="down">↓</span> boundary layer · <span class="down">↓</span> leaf hot spots · <span class="up">↑</span> local transpiration · <span class="up">↑</span> uniformity · <span class="down">↓</span> stagnant humidity pockets · excessive velocity causes wind stress</td></tr>
+          <tr><td><strong>Exhaust / air exchange</strong></td><td>Pulls room toward outside conditions · <span class="down">↓</span> CO₂ enrichment efficiency · <span class="up">↑</span> odour control if filtered · <span class="up">↑</span> pressure effects</td></tr>
+          <tr><td><strong>Substrate water content</strong></td><td><span class="up">↑</span> plant water availability · <span class="down">↓</span> pore EC by dilution · <span class="up">↑</span> transpiration if previously water-limited · <span class="down">↓</span> root oxygen if excessive</td></tr>
+          <tr><td><strong>Dryback</strong></td><td><span class="up">↑</span> substrate EC · <span class="up">↑</span> osmotic pressure · <span class="up">↑</span> generative steering pressure · <span class="warn">⚠</span> water stress if excessive</td></tr>
+          <tr><td><strong>Feed EC</strong></td><td><span class="up">↑</span> substrate EC · <span class="up">↑</span> osmotic load · <span class="up">↑</span> nutrient availability until excess · <span class="down">↓</span> water uptake if too high</td></tr>
+          <tr><td><strong>Runoff EC</strong></td><td>Usually indicates <span class="up">↑</span> salt accumulation or insufficient leaching; may also indicate high feed EC or excessive dryback</td></tr>
+          <tr><td><strong>Root-zone temperature</strong></td><td><span class="up">↑</span> root metabolism and nutrient uptake until excessive · <span class="down">↓</span> dissolved oxygen as temperature rises</td></tr>
+          <tr><td><strong>Canopy density</strong></td><td><span class="up">↑</span> humidity pockets · <span class="up">↑</span> airflow resistance · <span class="down">↓</span> light penetration · <span class="warn">⚠</span> disease risk · <span class="up">↑</span> total transpiration</td></tr>
+          <tr><td><strong>Condensation events</strong></td><td><span class="warn">⚠</span> microbial risk · <span class="warn">⚠</span> compliance risk · <span class="up">↑</span> need to review dew point, cold surfaces, airflow, and night strategy</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+    </section>
+
+    <!-- ========== WORKED EXAMPLE ========== -->
+    <section id="worked">
+      <h2><span class="h2-num">08</span>Worked Example: Increasing Light Level</h2>
+      <p>Your chain is broadly right, but with some caveats.</p>
+
+      <h3>Lever Pulled</h3>
+      <div class="box">
+        <p style="margin:0;font-family:var(--serif);font-size:1.2rem;color:var(--leaf-deep)"><strong>Increase PPFD.</strong></p>
+      </div>
+
+      <h3>Immediate Effects</h3>
+      <ul>
+        <li>More photons hit the canopy.</li>
+        <li>More radiant / electrical heat enters the room.</li>
+        <li>Leaf temperature usually rises, especially at the top canopy.</li>
+        <li>Photosynthetic capacity increases until CO₂, temperature, water, nutrients, or sink capacity becomes limiting.</li>
+        <li>Cannabis can respond strongly to increased light intensity, but the response is cultivar- and environment-specific.<sup>[2]</sup></li>
+      </ul>
+
+      <h3>Secondary Effects</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th style="width:40%">Step</th><th>Effect</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>More PPFD</td><td><span class="up">↑</span> photosynthesis potential</td></tr>
+          <tr><td>More photosynthesis</td><td><span class="up">↑</span> CO₂ uptake if stomata open and CO₂ available</td></tr>
+          <tr><td>More PPFD + warmer leaf</td><td><span class="up">↑</span> transpiration demand</td></tr>
+          <tr><td>More transpiration</td><td><span class="up">↑</span> room humidity / latent load</td></tr>
+          <tr><td>More transpiration</td><td><span class="up">↑</span> substrate dryback</td></tr>
+          <tr><td>More dryback</td><td><span class="up">↑</span> substrate EC concentration</td></tr>
+          <tr><td>Higher EC + higher VPD</td><td><span class="up">↑</span> osmotic stress risk</td></tr>
+          <tr><td>More humidity</td><td><span class="up">↑</span> dehumidifier runtime</td></tr>
+          <tr><td>More dehumidifier runtime</td><td><span class="up">↑</span> room heat load</td></tr>
+          <tr><td>More heat load</td><td><span class="up">↑</span> AC runtime</td></tr>
+          <tr><td>More AC runtime</td><td>May lower air temp, may remove moisture, may also create RH/VPD swings</td></tr>
+          <tr><td>If exhaust is used</td><td><span class="down">↓</span> CO₂ ppm and <span class="up">↑</span> CO₂ dosing cost</td></tr>
+          <tr><td>If VPD gets too high</td><td>Stomata restrict, CO₂ uptake falls, photosynthesis underperforms</td></tr>
+          <tr><td>If VPD gets too low</td><td>Transpiration and nutrient flow slow, disease risk rises</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>Practical Interpretation</h3>
+      <p>Increasing light is not just a lighting change. It usually requires coordinated adjustment of:</p>
+      <ul>
+        <li>cooling capacity</li>
+        <li>dehumidification capacity</li>
+        <li>CO₂ delivery</li>
+        <li>irrigation frequency</li>
+        <li>runoff / EC strategy</li>
+        <li>airflow</li>
+        <li>canopy management</li>
+      </ul>
+      <p>The failure mode is usually not "too much light" by itself. It is:</p>
+      <blockquote>
+        <p><strong>Too much light for the available CO₂, VPD control, root-zone water, EC strategy, and HVAC/dehumidification capacity.</strong></p>
+      </blockquote>
+    </section>
+
+    <!-- ========== EQUIPMENT ========== -->
+    <section id="equipment">
+      <h2><span class="h2-num">09</span>Equipment-Specific Effects</h2>
+
+      <h3>Air Conditioning</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>AC Lever</th><th>Action</th><th>Main Consequences</th></tr></thead>
+        <tbody>
+          <tr><td>Lower cooling setpoint</td><td>More cooling</td><td><span class="down">↓</span> air temp, often <span class="up">↑</span> RH if moisture unchanged, <span class="down">↓</span> VPD, possible condensation</td></tr>
+          <tr><td>Higher cooling setpoint</td><td>Less cooling / warmer room</td><td><span class="up">↑</span> VPD if RH not controlled, <span class="up">↑</span> transpiration, <span class="up">↑</span> dryback, possible heat stress</td></tr>
+          <tr><td>Heat mode</td><td>Adds sensible heat</td><td><span class="down">↓</span> RH percentage, <span class="up">↑</span> VPD, useful for night dehum strategy if controlled</td></tr>
+          <tr><td>Auto mode</td><td>Alternates cooling/heating based on deadband</td><td>Can create oscillation if deadband, sensor placement, and dehum logic are poor</td></tr>
+          <tr><td>Fan auto</td><td>Fan runs only with call</td><td>Less mixing, less fan heat, less off-cycle re-evaporation</td></tr>
+          <tr><td>Fan continuous</td><td>Constant mixing</td><td>Better uniformity, but adds heat and may re-evaporate moisture from wet coils</td></tr>
+          <tr><td>Higher fan speed</td><td>More air over coil / mixing</td><td>Better uniformity, changed latent/sensible performance, possible draft effects</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>Dehumidification</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>Lever</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Lower RH target / higher VPD target</td><td>More dehumidification, faster dryback, lower disease risk, higher heat load</td></tr>
+          <tr><td>Higher RH target / lower VPD target</td><td>Less dryback, lower water stress, higher Botrytis/PM/condensation risk</td></tr>
+          <tr><td>More dehum capacity</td><td>Better moisture control during peak transpiration</td></tr>
+          <tr><td>Reheat enabled</td><td>Allows dehumidification without overcooling</td></tr>
+          <tr><td>Poor drain / standing condensate</td><td>Biosecurity and microbial risk</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>Circulation Fans</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>Lever</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>More horizontal airflow</td><td>Better temperature/RH/CO₂ uniformity</td></tr>
+          <tr><td>More canopy penetration</td><td>Less boundary-layer humidity, lower leaf hot spots</td></tr>
+          <tr><td>More under-canopy airflow</td><td>Less stagnant humidity beneath dense canopy</td></tr>
+          <tr><td>Too much direct airflow</td><td>Wind stress, localized dryback, edge burn, uneven transpiration</td></tr>
+          <tr><td>Poor placement</td><td>Dead zones, hot spots, disease pockets, uneven CO₂</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>Exhaust and Intake</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>Lever</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>More exhaust</td><td>Removes heat/humidity/odour but also removes CO₂ and conditioned air</td></tr>
+          <tr><td>More intake</td><td>Replaces exhausted air; imports outside temperature/RH/particles unless filtered/conditioned</td></tr>
+          <tr><td>More negative pressure</td><td>Better odour containment, worse CO₂ efficiency, greater unfiltered ingress risk</td></tr>
+          <tr><td>Positive pressure</td><td>Better contamination exclusion if filtered, but odour escape risk if not controlled</td></tr>
+          <tr><td>Exhaust during CO₂ dosing</td><td>Usually wasteful unless required for safety or heat/humidity emergency</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>Carbon Filtration</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>Lever</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Recirculating carbon scrubber</td><td>Removes odour/VOCs; does not materially control RH, temp, or CO₂</td></tr>
+          <tr><td>Exhaust through carbon filter</td><td>Controls odour leaving room; increases static pressure; removes conditioned air</td></tr>
+          <tr><td>Loaded carbon filter</td><td>Lower airflow, higher fan load, poorer odour control</td></tr>
+          <tr><td>Poor prefiltration</td><td>Carbon fouling, reduced filter life</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <h3>CO₂</h3>
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead><tr><th>Lever</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Higher ppm setpoint</td><td>More carbon available for photosynthesis if PPFD/temp/water/nutrients align</td></tr>
+          <tr><td>Higher dosing rate</td><td>Faster recovery after uptake/leakage/exhaust</td></tr>
+          <tr><td>Poor distribution</td><td>Local high/low CO₂ zones, uneven growth</td></tr>
+          <tr><td>CO₂ during lights-off</td><td>Usually wasted; plants are not photosynthesising in darkness</td></tr>
+          <tr><td>CO₂ with high exhaust/leakage</td><td>Expensive and unstable</td></tr>
+          <tr><td>Excess CO₂ without enough light</td><td>Poor ROI</td></tr>
+          <tr><td>Excess CO₂ without safety interlocks</td><td><span class="warn">⚠</span> Worker safety risk</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+    </section>
+
+    <!-- ========== ROOT ZONE MATRIX ========== -->
+    <section id="rootzone">
+      <h2><span class="h2-num">10</span>Root-Zone Interaction Matrix</h2>
+
+      <div class="table-wrap"><div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Lever Increased</th>
+            <th>Substrate Water</th>
+            <th>Substrate EC</th>
+            <th>Root Oxygen</th>
+            <th>Room RH</th>
+            <th>Transpiration</th>
+            <th>Growth</th>
+            <th>Main Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Shot volume</td><td><span class="up">↑</span></td><td><span class="down">↓</span> if runoff</td><td><span class="down">↓</span> if saturated</td><td><span class="up">↑</span> later</td><td><span class="up">↑</span> if water-limited</td><td><span class="up">↑</span> until over-wet</td><td>Hypoxia, runoff waste</td></tr>
+          <tr><td>Shot frequency</td><td><span class="up">↑</span> average</td><td><span class="down">↓</span>/stable</td><td><span class="down">↓</span> if too frequent</td><td><span class="up">↑</span></td><td><span class="up">↑</span> if stress relieved</td><td><span class="up">↑</span> until over-wet</td><td>Wet feet, weak steering</td></tr>
+          <tr><td>Dryback target</td><td><span class="down">↓</span> water</td><td><span class="up">↑</span></td><td><span class="up">↑</span> air-filled porosity</td><td><span class="down">↓</span></td><td><span class="up">↑</span> then <span class="down">↓</span></td><td><span class="neutral">±</span></td><td>Osmotic/water stress</td></tr>
+          <tr><td>Feed EC</td><td>0 water</td><td><span class="up">↑</span></td><td>0</td><td>0</td><td><span class="down">↓</span> if too high</td><td><span class="neutral">±</span></td><td>Burn, lockout, reduced uptake</td></tr>
+          <tr><td>Runoff %</td><td><span class="down">↓</span> salt</td><td><span class="down">↓</span></td><td><span class="neutral">±</span></td><td><span class="up">↑</span> if unmanaged</td><td><span class="neutral">±</span></td><td><span class="up">↑</span> if salt relieved</td><td>Waste, pathogen risk</td></tr>
+          <tr><td>Substrate volume</td><td><span class="up">↑</span> buffer</td><td>More stable</td><td>More stable</td><td><span class="neutral">±</span></td><td>Slower changes</td><td><span class="neutral">±</span></td><td>Less steering precision</td></tr>
+          <tr><td>Root-zone temp</td><td>0</td><td><span class="neutral">±</span></td><td><span class="down">↓</span> dissolved O₂</td><td>0</td><td><span class="up">↑</span> until stress</td><td><span class="up">↑</span> until stress</td><td>Pythium/root disease</td></tr>
+          <tr><td>Dissolved oxygen</td><td>0</td><td>0</td><td><span class="up">↑</span></td><td>0</td><td><span class="up">↑</span> if healthier</td><td><span class="up">↑</span></td><td>Equipment failure sensitivity</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+    </section>
+
+    <!-- ========== FAILURE MODES ========== -->
+    <section id="failures">
+      <h2><span class="h2-num">11</span>Main Failure Modes</h2>
+
+      <div class="failure">
+        <h4><span class="failure-num">F-01</span>More light without more environmental capacity</h4>
+        <p><strong>Symptoms:</strong> canopy hot spots, higher dryback, runoff EC climbing, edge burn, stalled CO₂ uptake, dehumidifiers and AC running continuously, flower quality inconsistency.</p>
+        <blockquote style="margin-bottom:0">
+          <p><strong>Root cause:</strong> PPFD increased faster than HVAC, dehum, CO₂, irrigation, and EC strategy.</p>
+        </blockquote>
+      </div>
+
+      <div class="failure">
+        <h4><span class="failure-num">F-02</span>High humidity hidden inside the canopy</h4>
+        <p>Room sensor may look acceptable while dense flower zones are humid.</p>
+        <p><strong>Drivers:</strong> poor under-canopy airflow, high plant density, excessive leaf mass, low night temperature, late irrigation, inadequate dehumidification, cold walls/ducts/coils below dew point.</p>
+        <blockquote style="margin-bottom:0">
+          <p><strong>Consequence:</strong> Botrytis / PM risk increases even when room-level RH appears acceptable.</p>
+        </blockquote>
+      </div>
+
+      <div class="failure">
+        <h4><span class="failure-num">F-03</span>CO₂ enrichment fighting exhaust</h4>
+        <p><strong>Symptoms:</strong> unstable CO₂ ppm, high CO₂ usage, poor response to enrichment, negative pressure pulling unconditioned air.</p>
+        <blockquote style="margin-bottom:0">
+          <p><strong>Root cause:</strong> Exhaust, leakage, or pressure strategy is removing CO₂ faster than the system can usefully maintain it.</p>
+        </blockquote>
+      </div>
+
+      <div class="failure">
+        <h4><span class="failure-num">F-04</span>Cooling solves temperature but creates humidity risk</h4>
+        <p><strong>Symptoms:</strong> air temp looks good, RH rises, VPD falls, condensation appears overnight, plants look soft or slow to transpire.</p>
+        <blockquote style="margin-bottom:0">
+          <p><strong>Root cause:</strong> Sensible cooling reduced air temperature without enough latent moisture removal.</p>
+        </blockquote>
+      </div>
+
+      <div class="failure">
+        <h4><span class="failure-num">F-05</span>Dehumidification solves RH but overheats the room</h4>
+        <p><strong>Symptoms:</strong> RH/VPD improves, room temperature creeps up, AC load increases, energy use spikes.</p>
+        <blockquote style="margin-bottom:0">
+          <p><strong>Root cause:</strong> Standalone or recirculating dehumidifiers convert latent moisture into sensible heat inside the room.</p>
+        </blockquote>
+      </div>
+
+      <div class="failure">
+        <h4><span class="failure-num">F-06</span>Irrigation masks or amplifies climate problems</h4>
+        <p><strong>Examples:</strong></p>
+        <ul>
+          <li>Too much VPD → dryback too fast → EC climbs → burn.</li>
+          <li>Too low VPD → dryback too slow → wet substrate → low oxygen.</li>
+          <li>Too much irrigation late day → night RH spike.</li>
+          <li>Too little runoff → salt accumulation.</li>
+          <li>Too much runoff → waste, biosecurity, disposal burden.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== HIERARCHY ========== -->
+    <section id="hierarchy">
+      <h2><span class="h2-num">12</span>Practical Control Hierarchy</h2>
+      <p>Do not tune each lever independently. Use this hierarchy:</p>
+
+      <h3>1. Set Biological Demand First</h3>
+      <ul>
+        <li>crop stage</li>
+        <li>target canopy size</li>
+        <li>PPFD / DLI</li>
+        <li>CO₂ strategy</li>
+        <li>plant density</li>
+      </ul>
+
+      <h3>2. Match Climate Capacity</h3>
+      <ul>
+        <li>cooling sized for lights + dehum + equipment</li>
+        <li>dehumidification sized for peak transpiration</li>
+        <li>airflow designed for canopy, not just room volume</li>
+        <li>pressure strategy defined</li>
+      </ul>
+
+      <h3>3. Match Root-Zone Strategy</h3>
+      <ul>
+        <li>irrigation frequency matched to transpiration</li>
+        <li>feed EC matched to dryback</li>
+        <li>runoff matched to salt balance</li>
+        <li>root-zone oxygen protected</li>
+      </ul>
+
+      <h3>4. Validate with Measured Responses</h3>
+      <p>Track:</p>
+      <ul style="columns:2;column-gap:2rem">
+        <li>PPFD map</li>
+        <li>leaf temperature</li>
+        <li>air temperature</li>
+        <li>RH</li>
+        <li>dew point</li>
+        <li>VPD</li>
+        <li>CO₂ ppm decay/recovery</li>
+        <li>substrate water content</li>
+        <li>feed/runoff EC and pH</li>
+        <li>runoff volume</li>
+        <li>dehumidifier condensate</li>
+        <li>HVAC/dehum runtime</li>
+        <li>crop visual response</li>
+        <li>disease observations</li>
+      </ul>
+    </section>
+
+    <!-- ========== TROUBLESHOOTING ========== -->
+    <section id="troubleshoot">
+      <h2><span class="h2-num">13</span>Minimal Operating Matrix for Troubleshooting</h2>
+      <p>Use this as a quick diagnostic table.</p>
+
+      <div class="table-wrap"><div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th style="width:22%">Observation</th><th>Likely Upstream Causes</th><th>First Checks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Dryback too fast</strong></td><td>PPFD too high, VPD too high, airflow too aggressive, substrate too small, irrigation too infrequent</td><td>Leaf temp, VPD, substrate WC, runoff EC</td></tr>
+          <tr><td><strong>Dryback too slow</strong></td><td>VPD too low, RH too high, low PPFD, over-irrigation, large substrate, weak roots</td><td>Dew point, night RH, root health, irrigation timing</td></tr>
+          <tr><td><strong>CO₂ ppm falling fast</strong></td><td>High photosynthesis, exhaust/leakage, poor dosing capacity, poor distribution</td><td>Exhaust state, pressure, CO₂ decay curve</td></tr>
+          <tr><td><strong>High CO₂ use but poor growth</strong></td><td>Light/temp/VPD/nutrients limiting, exhaust/leakage, poor canopy</td><td>PPFD map, VPD, runoff EC, room tightness</td></tr>
+          <tr><td><strong>RH spikes after lights off</strong></td><td>Late irrigation, falling air temp, transpiration tail, inadequate night dehum</td><td>Dew point, last shot timing, dehum runtime</td></tr>
+          <tr><td><strong>Condensation</strong></td><td>Surface below dew point, poor airflow, low night temp, high RH</td><td>Dew point vs coldest surface temp</td></tr>
+          <tr><td><strong>Edge burn</strong></td><td>High VPD, high substrate EC, rapid dryback, excess airflow, nutrient imbalance</td><td>Leaf temp, VPD, runoff EC, fan direction</td></tr>
+          <tr><td><strong>Botrytis pockets</strong></td><td>Dense canopy, low airflow, high local RH, condensation, dead leaves</td><td>Under-canopy RH, airflow smoke test, defoliation</td></tr>
+          <tr><td><strong>Uneven canopy</strong></td><td>PPFD variation, airflow variation, irrigation non-uniformity, CO₂ stratification</td><td>PPFD map, emitter test, thermal/RH map</td></tr>
+          <tr><td><strong>AC short cycling</strong></td><td>Oversized unit, poor deadband, bad sensor placement, dehum conflict</td><td>Runtime logs, sensor location, control sequence</td></tr>
+          <tr><td><strong>Dehum cannot hold RH</strong></td><td>Undersized dehum, excessive transpiration, over-irrigation, air leaks</td><td>Condensate rate, irrigation volume, room seal</td></tr>
+          <tr><td><strong>Substrate EC climbing</strong></td><td>Excess dryback, low runoff, feed EC too high, high transpiration</td><td>Runoff EC, dryback %, irrigation volume</td></tr>
+          <tr><td><strong>Soft growth / weak stems</strong></td><td>Low light, low VPD, excess N, poor airflow, over-wet root zone</td><td>PPFD, VPD, feed ratio, fan pattern</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+    </section>
+
+    <!-- ========== MENTAL MODEL ========== -->
+    <section id="model">
+      <h2><span class="h2-num">14</span>The Simplest Mental Model</h2>
+      <p>Every change should be assessed through this chain:</p>
+
+      <div class="chain">
+        <div class="chain-label">Forward Chain</div>
+        <p class="chain-text">
+          <strong>Light</strong> → <strong>leaf temperature</strong> → <strong>VPD</strong> → <strong>transpiration</strong> → <strong>dryback</strong> → <strong>substrate EC</strong> → <strong>nutrient/water stress</strong> → <strong>photosynthesis</strong> → <strong>CO₂ uptake</strong> → <strong>HVAC/dehum load</strong> → <strong>disease risk</strong>.
+        </p>
+      </div>
+
+      <p>And the reverse chain also matters:</p>
+
+      <div class="chain">
+        <div class="chain-label">Reverse Chain</div>
+        <p class="chain-text">
+          <strong>Humidity / dehumidification</strong> → <strong>VPD</strong> → <strong>transpiration</strong> → <strong>dryback</strong> → <strong>EC</strong> → <strong>stomata</strong> → <strong>CO₂ uptake</strong> → <strong>growth</strong>.
+        </p>
+      </div>
+
+      <p>For a medicinal facility, the control objective is not maximum growth at any cost. It is:</p>
+
+      <blockquote style="font-size:1.2rem;padding:1.5rem 1.75rem">
+        <p><strong>Repeatable biomass and chemistry inside validated environmental, microbial, safety, and compliance limits.</strong></p>
+      </blockquote>
+    </section>
+
+  </main>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="citations">
+    <h4>References</h4>
+    <ol>
+      <li>Chandra, S., et al. <em>Photosynthetic response of Cannabis sativa L. to variations in photosynthetic photon flux densities, temperature and CO₂ conditions.</em> PMC. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3550641/">pmc.ncbi.nlm.nih.gov/articles/PMC3550641</a></li>
+      <li>Rodriguez-Morrison, V., et al. <em>Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment.</em> Frontiers in Plant Science. <a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full">frontiersin.org</a></li>
+      <li><em>Managing vapor pressures in controlled environment agriculture.</em> Greenhouse Product News. <a href="https://gpnmag.com/article/managing-vapor-pressures-in-controlled-environment-agriculture/">gpnmag.com</a></li>
+    </ol>
+  </div>
+  <p style="margin-top:2rem;opacity:.5;font-size:.8rem">A systems-thinking field guide for medicinal cannabis cultivation.</p>
+</footer>
+
+</body>
+</html>
