@@ -364,6 +364,22 @@
   table.matrix tbody tr:nth-child(even) td:first-child { background: #ebe6d9; }
   table.matrix tbody tr:hover td:first-child { background: var(--leaf-mist); }
 
+  th .unit {
+    display: block;
+    font-weight: 400;
+    font-size: .8em;
+    opacity: .65;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: .2rem;
+  }
+  td .sub {
+    display: block;
+    color: var(--ink-muted);
+    font-size: .82em;
+    margin-top: .1rem;
+  }
+
   /* ---------- KEY/LEGEND ---------- */
   .legend {
     display: flex;
@@ -592,7 +608,7 @@
     <p class="toc-title">Contents</p>
     <ol>
       <li><a href="#core">Core Answer</a></li>
-      <li><a href="#correction">Physiological Correction</a></li>
+      <li><a href="#athena">Athena Environmental Targets</a></li>
       <li><a href="#known">Known / Assumed / Unknown</a></li>
       <li><a href="#balances">The Four Balances</a></li>
       <li><a href="#levers">Lever Inventory</a></li>
@@ -637,15 +653,43 @@
       </blockquote>
     </section>
 
-    <!-- ========== CORRECTION ========== -->
-    <section id="correction">
-      <h2><span class="h2-num">02</span>Important Physiological Correction</h2>
-      <div class="box warn">
-        <p class="box-title">Common Misconception</p>
-        <p>Increasing CO₂ does <strong>not generally mean stomata open more</strong>. In cannabis, elevated CO₂ can increase photosynthesis and water-use efficiency while <em>reducing</em> transpiration and stomatal conductance, assuming light, temperature, water, nutrients, and sink capacity are not limiting.</p>
-        <p>One cannabis study found elevated CO₂ at 750 µmol mol⁻¹ increased photosynthesis and water-use efficiency while suppressing transpiration and stomatal conductance relative to ambient CO₂.<sup>[1]</sup></p>
+    <!-- ========== ATHENA PARAMETERS ========== -->
+    <section id="athena">
+      <h2><span class="h2-num">02</span>Athena Environmental Targets</h2>
+      <p>Before working through the levers and matrices below, it helps to anchor on a baseline. The table reproduces the stage-by-stage environmental targets from the <strong>Athena Handbook</strong> — values widely treated across the industry as the generally-agreed rule of thumb for an indoor medicinal cannabis environment.<sup>[3]</sup></p>
+      <p>Read these as <em>setpoints to aim for</em>, not hard limits. Everything else in this guide describes what happens — and which balance you disturb — when the room drifts away from these numbers, or when you deliberately steer past them.</p>
+
+      <div class="table-wrap"><div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Temp<span class="unit">Room °C</span></th>
+            <th>RH<span class="unit">Room %</span></th>
+            <th>VPD<span class="unit">kPa</span></th>
+            <th>PPFD<span class="unit">µmol/m²/s</span></th>
+            <th>EC<span class="unit">mS/cm input</span></th>
+            <th>pH<span class="unit">input</span></th>
+            <th>CO₂<span class="unit">ppm canopy</span></th>
+            <th>Light<span class="unit">hrs on / off</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Tissue Culture</td><td>20–23</td><td>50–60</td><td>0.8–1.0</td><td>75–125</td><td>—</td><td>—</td><td>—</td><td>18 / 6</td></tr>
+          <tr><td>Clones</td><td>23–26</td><td>65–75<span class="sub">dome 80–95</span></td><td>0.8</td><td>100–150</td><td>2.0–3.0</td><td>5.6–6.0</td><td>—</td><td>24 / 0</td></tr>
+          <tr><td>Veg</td><td>22–28</td><td>58–75</td><td>0.8–1.0</td><td>300–600</td><td>3.0</td><td>5.6–6.0</td><td>—</td><td>18 / 6</td></tr>
+          <tr><td>Flower — Stretch<span class="sub">week 1–3</span></td><td>25–28</td><td>60–72</td><td>1.0–1.2</td><td>600–1000</td><td>3.0</td><td>5.8–6.2</td><td>1200–1500</td><td>12 / 12</td></tr>
+          <tr><td>Flower — Bulk<span class="sub">week 4–7</span></td><td>24–26</td><td>60–70</td><td>1.0–1.2</td><td>850–1200</td><td>3.0</td><td>6.0–6.2</td><td>1200–1500</td><td>12 / 12</td></tr>
+          <tr><td>Flower — Finish<span class="sub">week 8–9</span></td><td>18–24</td><td>50–60</td><td>1.2–1.4</td><td>600–900</td><td>2.0–3.0</td><td>6.0–6.2</td><td>500–800</td><td>12 / 12</td></tr>
+          <tr><td>Dry &amp; Cure<span class="sub">14 days</span></td><td>15–18</td><td>55–60</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0 / 24</td></tr>
+        </tbody>
+      </table>
+      </div></div>
+
+      <div class="box">
+        <p class="box-title">How to read the table</p>
+        <p style="margin:0">RH figures are <strong>room</strong> targets. During propagation, humidity <em>under the dome</em> runs much higher — 80–95% for clones — while the room itself sits lower. CO₂ enrichment only appears from flower stretch onward, where canopy light is intense enough to make use of it. Dry &amp; cure is a post-harvest hold: cool, moderate RH, no light.</p>
       </div>
-      <p>Light is different: increasing PPFD generally increases photosynthetic demand, CO₂ consumption, leaf temperature, transpiration, irrigation demand, and HVAC load until another factor becomes limiting. Cannabis studies have shown strong yield responses to higher PPFD, but the response is cultivar-, environment-, and stage-dependent.<sup>[2]</sup></p>
     </section>
 
     <!-- ========== KNOWN ========== -->
@@ -654,7 +698,7 @@
 
       <h3>Knowns</h3>
       <ul>
-        <li><strong>VPD is the main water-movement driver</strong> between leaf and air; governed by leaf temperature, air temperature, and humidity.<sup>[3]</sup></li>
+        <li><strong>VPD is the main water-movement driver</strong> between leaf and air; governed by leaf temperature, air temperature, and humidity.<sup>[2]</sup></li>
         <li><strong>Higher PPFD increases energy load</strong> and usually increases transpiration, CO₂ demand, and nutrient demand.</li>
         <li><strong>Cooling, dehumidification, exhaust, and CO₂ are tightly coupled</strong>. Exhaust removes humidity and heat but also removes conditioned air and CO₂.</li>
         <li><strong>Dryback concentrates salts</strong> in the substrate. More dryback generally means higher substrate EC unless offset by irrigation volume/runoff/feed EC.</li>
@@ -902,7 +946,7 @@
         <li>More radiant / electrical heat enters the room.</li>
         <li>Leaf temperature usually rises, especially at the top canopy.</li>
         <li>Photosynthetic capacity increases until CO₂, temperature, water, nutrients, or sink capacity becomes limiting.</li>
-        <li>Cannabis can respond strongly to increased light intensity, but the response is cultivar- and environment-specific.<sup>[2]</sup></li>
+        <li>Cannabis can respond strongly to increased light intensity, but the response is cultivar- and environment-specific.<sup>[1]</sup></li>
       </ul>
 
       <h3>Secondary Effects</h3>
@@ -1244,9 +1288,9 @@
   <div class="citations">
     <h4>References</h4>
     <ol>
-      <li>Chandra, S., et al. <em>Photosynthetic response of Cannabis sativa L. to variations in photosynthetic photon flux densities, temperature and CO₂ conditions.</em> PMC. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3550641/">pmc.ncbi.nlm.nih.gov/articles/PMC3550641</a></li>
       <li>Rodriguez-Morrison, V., et al. <em>Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment.</em> Frontiers in Plant Science. <a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full">frontiersin.org</a></li>
       <li><em>Managing vapor pressures in controlled environment agriculture.</em> Greenhouse Product News. <a href="https://gpnmag.com/article/managing-vapor-pressures-in-controlled-environment-agriculture/">gpnmag.com</a></li>
+      <li>Environmental parameters by growth stage adapted from the <em>Athena® Handbook</em> (Athena Ag) cultivation guidelines.</li>
     </ol>
   </div>
   <p style="margin-top:2rem;opacity:.5;font-size:.8rem">A systems-thinking field guide for medicinal cannabis cultivation.</p>

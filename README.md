@@ -6,6 +6,7 @@ A systems-thinking field guide for medicinal cannabis cultivation — the room a
 
 ## What's inside
 
+- Athena Handbook environmental targets — the rule-of-thumb setpoints by growth stage
 - The 11 main control levers and what each one disturbs
 - Four linked balances (energy, moisture, carbon, salt)
 - Lever interaction matrix — direction of effect for every change
